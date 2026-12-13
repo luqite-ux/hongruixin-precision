@@ -134,7 +134,7 @@ export function SiteHeader({
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? 'page' : undefined}
-                style={linkTypography}
+                style={styleFor(link)}
                 className={cn(
                   'hq-typography flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors hover:text-primary',
                   isActive(link.href) ? 'text-primary' : 'text-foreground',
