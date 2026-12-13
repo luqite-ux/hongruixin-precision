@@ -51,7 +51,7 @@ export default async function CertificationsPage() {
       />
       <section className="py-14 md:py-20">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-          <CertificateGallery certificates={media.certificates} />
+          <CertificateGallery certificates={media.certificates} prioritizeFirst />
         </div>
       </section>
 

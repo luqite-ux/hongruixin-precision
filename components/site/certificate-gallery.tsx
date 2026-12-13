@@ -15,8 +15,10 @@ export interface StandaloneCertificateItem {
 
 export function CertificateGallery({
   certificates,
+  prioritizeFirst = false,
 }: {
   certificates: StandaloneCertificateItem[]
+  prioritizeFirst?: boolean
 }) {
   const [index, setIndex] = useState<number | null>(null)
 
@@ -43,8 +45,8 @@ export function CertificateGallery({
                   <img
                     src={cert.image}
                     alt={`${cert.title} certificate`}
-                    loading={i === 0 ? undefined : 'lazy'}
-                    fetchPriority={i === 0 ? 'high' : undefined}
+                    loading={prioritizeFirst && i === 0 ? undefined : 'lazy'}
+                    fetchPriority={prioritizeFirst && i === 0 ? 'high' : undefined}
                     className="h-full w-full object-contain p-3 transition-transform duration-500 [transition-timing-function:var(--ease-precise)] group-hover:scale-[1.03]"
                   />
                   <span className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full border border-border bg-background text-foreground">

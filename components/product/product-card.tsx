@@ -20,8 +20,7 @@ export function ProductCard({
         <img
           src={product.image}
           alt={product.name}
-          loading={priority ? undefined : 'lazy'}
-          fetchPriority={priority ? 'high' : undefined}
+          loading={priority ? 'eager' : 'lazy'}
           className="h-full w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-precise)] group-hover:scale-[1.03]"
         />
       </div>
