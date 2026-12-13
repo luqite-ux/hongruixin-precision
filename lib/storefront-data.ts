@@ -99,7 +99,7 @@ export const getStorefrontTenant = unstable_cache(
       ),
       seoTitle: resolveLocalizedText(
         data.seo_title_i18n as Record<string, unknown>,
-        'Suzhou Hong Ruixin Precision Technology | Precision Injection Molding & Mold Engineering',
+        'Suzhou Hong Ruixin | Precision Injection Molding',
         locale,
         defLang,
       ),

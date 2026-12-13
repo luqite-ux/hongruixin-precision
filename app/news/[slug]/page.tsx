@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { PageHero } from '@/components/site/page-hero'
-import { getArticleBySlug } from '@/lib/storefront-data'
+import { getArticleBySlug, getStorefrontTenant } from '@/lib/storefront-data'
+import { breadcrumbJsonLd, fitMetaDescription, normalizeSeoTitle } from '@/lib/seo-schema'
 import { adapterConfig } from '@/lib/site-content/site-content'
 import { loadEntryRedirect } from '@/lib/site-content/transport'
 
@@ -16,12 +17,14 @@ export async function generateMetadata({
   const { slug } = await params
   const article = await getArticleBySlug(slug, 'en')
   if (!article) return {}
+  const titleText = normalizeSeoTitle(article.seoTitle || article.title) ?? article.title
+  const description = fitMetaDescription(article.seoDescription || article.excerpt) ?? article.excerpt
   return {
-    title: article.seoTitle || article.title,
-    description: article.seoDescription || article.excerpt,
+    title: { absolute: titleText },
+    description,
     openGraph: {
-      title: article.seoTitle || article.title,
-      description: article.seoDescription || article.excerpt,
+      title: titleText,
+      description,
       images: article.featuredImage ? [article.featuredImage] : [],
     },
   }
@@ -48,8 +51,18 @@ export default async function NewsDetailPage({
     notFound()
   }
 
+  const tenant = await getStorefrontTenant(locale)
+  const schema = breadcrumbJsonLd(tenant, [
+    { name: 'News', path: '/news' },
+    { name: article.title, path: `/news/${article.slug}` },
+  ])
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <PageHero
         crumbs={[{ label: 'News', href: '/news' }, { label: article.title }]}
         eyebrow="News"

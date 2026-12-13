@@ -5,7 +5,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { defaultNavLinks, type NavItem } from '@/lib/engineering-reference'
 import { getCategories, getStorefrontTenant } from '@/lib/storefront-data'
 import { getSiteContent, isSitePreviewEnabled } from '@/lib/site-content/site-content'
-import { siteOriginForTenant } from '@/lib/seo-schema'
+import { fitMetaDescription, normalizeSeoTitle, siteOriginForTenant } from '@/lib/seo-schema'
 import './globals.css'
 
 const jakarta = Plus_Jakarta_Sans({
@@ -29,15 +29,24 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const tenant = await getStorefrontTenant('en')
   const origin = siteOriginForTenant(tenant)
+  const originHost = new URL(origin).hostname.toLowerCase()
   const preview = await isSitePreviewEnabled()
+  const nonIndexable =
+    preview ||
+    originHost.endsWith('.vercel.app') ||
+    originHost === 'localhost' ||
+    originHost === '127.0.0.1'
+  const defaultTitle =
+    normalizeSeoTitle(tenant.seoTitle) ?? 'Suzhou Hong Ruixin | Precision Injection Molding'
+  const description = fitMetaDescription(tenant.seoDescription) ?? tenant.seoDescription
 
   return {
     metadataBase: new URL(origin),
     title: {
-      default: tenant.seoTitle,
-      template: '%s | Hong Ruixin Precision Technology',
+      default: defaultTitle,
+      template: '%s | Hong Ruixin',
     },
-    description: tenant.seoDescription,
+    description,
     keywords: tenant.seoKeywords.split(',').map((s) => s.trim()).filter(Boolean),
     icons: {
       icon: [
@@ -49,10 +58,10 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       title: tenant.siteTitle,
-      description: tenant.siteDescription,
+      description,
       type: 'website',
     },
-    robots: preview
+    robots: nonIndexable
       ? { index: false, follow: false }
       : {
           index: true,

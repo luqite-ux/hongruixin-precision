@@ -8,6 +8,17 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb'
 
+const TOP_LEVEL_PATHS: Record<string, string> = {
+  Products: '/products',
+  Capabilities: '/capabilities',
+  Industries: '/industries',
+  Cases: '/cases',
+  Certifications: '/certifications',
+  About: '/about',
+  News: '/news',
+  Contact: '/contact',
+}
+
 export interface Crumb {
   label: string
   href?: string
@@ -24,8 +35,35 @@ export function PageHero({
   title: string
   intro?: string
 }) {
+  const origin =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, '') ||
+    'https://hongruixin-precision.vercel.app'
+  const leafPath = crumbs[0]?.href ?? TOP_LEVEL_PATHS[crumbs[0]?.label ?? '']
+  const schema =
+    crumbs.length === 1
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: crumbs[0].label,
+              ...(leafPath ? { item: `${origin}${leafPath}` } : {}),
+            },
+          ],
+        }
+      : null
+
   return (
     <section className="border-b border-border">
+      {schema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ) : null}
       <div className="mx-auto max-w-[1440px] px-4 py-10 md:px-8 md:py-14">
         <Breadcrumb className="mb-6">
           <BreadcrumbList>

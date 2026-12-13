@@ -3,6 +3,7 @@ import { cache } from 'react'
 import { cookies, draftMode } from 'next/headers'
 import { loadSiteSnapshot, type AdapterConfig } from './transport'
 import { PREVIEW_COOKIE } from './preview-protection'
+import { fitMetaDescription, normalizeSeoTitle } from '@/lib/seo-schema'
 
 export { PREVIEW_COOKIE }
 
@@ -47,9 +48,13 @@ export async function siteContentMetadata(path: string, locale: string) {
   const page = snapshot?.pages.find((p) => p.path === path)
   const seo = page?.modules.find((m) => m.type === 'seo')?.values
   const preview = await isSitePreviewEnabled()
+  const rawTitle = typeof seo?.title === 'string' ? seo.title : undefined
+  const formattedTitle = normalizeSeoTitle(rawTitle)
+  const rawDesc = typeof seo?.description === 'string' ? seo.description : undefined
+  const formattedDesc = fitMetaDescription(rawDesc)
   return {
-    ...(typeof seo?.title === 'string' && seo.title ? { title: seo.title } : {}),
-    ...(typeof seo?.description === 'string' && seo.description ? { description: seo.description } : {}),
+    ...(formattedTitle ? { title: { absolute: formattedTitle } } : {}),
+    ...(formattedDesc ? { description: formattedDesc } : {}),
     ...(preview ? { robots: { index: false, follow: false } } : {}),
   }
 }
