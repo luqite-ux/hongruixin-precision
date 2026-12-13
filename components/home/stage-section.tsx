@@ -36,6 +36,7 @@ export function StageSection({
   return (
     <section
       id="inspector"
+      data-blueprint-section="three-d-precision-stage"
       aria-labelledby="stage-title"
       className="border-b border-border py-16 md:py-24"
     >

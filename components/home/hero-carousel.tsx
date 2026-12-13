@@ -102,6 +102,7 @@ export function HeroCarousel({
 
   return (
     <section
+      data-blueprint-section="hero-adaptive-banner"
       aria-roledescription="carousel"
       aria-label="Featured capabilities"
       className="relative border-b border-border bg-background"

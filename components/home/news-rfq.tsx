@@ -20,7 +20,11 @@ export function NewsRfq({
   articles: StorefrontArticle[]
 }) {
   return (
-    <section aria-labelledby="rfq-title" className="py-16 md:py-24">
+    <section
+      data-blueprint-section="news-and-rfq-conversion"
+      aria-labelledby="rfq-title"
+      className="py-16 md:py-24"
+    >
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <div className="mb-12 border-y border-border py-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

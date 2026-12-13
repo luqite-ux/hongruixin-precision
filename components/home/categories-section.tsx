@@ -6,7 +6,11 @@ import { SectionHeading } from '@/components/site/page-hero'
 
 export function CategoriesSection({ categories }: { categories: StorefrontCategory[] }) {
   return (
-    <section aria-labelledby="cat-title" className="border-b border-border py-16 md:py-24">
+    <section
+      data-blueprint-section="categories-four-verticals"
+      aria-labelledby="cat-title"
+      className="border-b border-border py-16 md:py-24"
+    >
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <SectionHeading
           id="cat-title"

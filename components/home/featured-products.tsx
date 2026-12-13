@@ -56,7 +56,11 @@ export function FeaturedProducts({
     )
 
   return (
-    <section aria-labelledby="featured-title" className="border-b border-border py-16 md:py-24">
+    <section
+      data-blueprint-section="featured-products-showcase"
+      aria-labelledby="featured-title"
+      className="border-b border-border py-16 md:py-24"
+    >
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <SectionHeading
           id="featured-title"

@@ -11,7 +11,11 @@ const metrics = [
 
 export function MetricsSection() {
   return (
-    <section aria-label="Precision proof" className="relative z-10 border-b border-border bg-background">
+    <section
+      data-blueprint-section="metrics-precision-proof"
+      aria-label="Precision proof"
+      className="relative z-10 border-b border-border bg-background"
+    >
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <Reveal>
           <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
