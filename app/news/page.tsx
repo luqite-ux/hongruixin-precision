@@ -2,19 +2,18 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHero } from '@/components/site/page-hero'
 import { getArticles } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await siteContentMetadata('/news', 'en')
-  return {
-    title: cms.title ?? 'News',
-    description:
-      cms.description ??
+  return await buildPageMetadata({
+    path: '/news',
+    locale: 'en',
+    defaultTitle: 'News',
+    defaultDescription:
       'News and engineering updates from Suzhou Hong Ruixin Precision Technology.',
-    ...(cms.robots ? { robots: cms.robots } : {}),
-  }
+  })
 }
 
 export default async function NewsPage({

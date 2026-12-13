@@ -23,12 +23,12 @@ import {
   getProducts,
   getStorefrontTenant,
 } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  return await siteContentMetadata('/', 'en')
+  return await buildPageMetadata({ path: '/', locale: 'en' })
 }
 
 export default async function HomePage() {

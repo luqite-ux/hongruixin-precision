@@ -4,19 +4,18 @@ import { PageHero, SectionHeading } from '@/components/site/page-hero'
 import { FacilityGallery } from '@/components/site/facility-gallery'
 import { engineeringFacts } from '@/lib/engineering-reference'
 import { getFacilityMedia } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await siteContentMetadata('/capabilities', 'en')
-  return {
-    title: cms.title ?? 'Capabilities',
-    description:
-      cms.description ??
+  return await buildPageMetadata({
+    path: '/capabilities',
+    locale: 'en',
+    defaultTitle: 'Capabilities',
+    defaultDescription:
       '50T to 1000T injection molding press fleet, CNC/EDM mold bay, ultrasonic welding, laser marking, pad printing, and IATF 16949 inspection.',
-    ...(cms.robots ? { robots: cms.robots } : {}),
-  }
+  })
 }
 
 const press = [

@@ -59,7 +59,11 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: tenant.siteTitle,
       description,
+      url: `${origin}/`,
       type: 'website',
+      images: [
+        'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/hongruixin-precision/media/banners/hero-precision-injection-mold-machining-bay.webp',
+      ],
     },
     robots: nonIndexable
       ? { index: false, follow: false }

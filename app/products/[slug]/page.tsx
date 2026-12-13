@@ -4,7 +4,7 @@ import { Check } from 'lucide-react'
 import { PageHero } from '@/components/site/page-hero'
 import { ProductShowroom } from '@/components/product/product-showroom'
 import { InquiryDialog } from '@/components/product/inquiry-dialog'
-import { breadcrumbJsonLd, fitMetaDescription, normalizeSeoTitle, productJsonLd } from '@/lib/seo-schema'
+import { breadcrumbJsonLd, fitMetaDescription, normalizeSeoTitle, productJsonLd, siteOriginForTenant } from '@/lib/seo-schema'
 import {
   getCategories,
   getProductBySlug,
@@ -27,16 +27,24 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const p = await getProductBySlug(slug, 'en')
+  const [p, tenant] = await Promise.all([
+    getProductBySlug(slug, 'en'),
+    getStorefrontTenant('en'),
+  ])
   if (!p) return {}
+  const origin = siteOriginForTenant(tenant)
+  const canonical = `${origin}/products/${p.slug}`
   const titleText = normalizeSeoTitle(p.seoTitle || p.name) ?? p.name
   const description = fitMetaDescription(p.seoDescription || p.description) ?? p.description
   return {
     title: { absolute: titleText },
     description,
+    alternates: { canonical },
     openGraph: {
       title: titleText,
       description,
+      url: canonical,
+      type: 'website',
       images: p.image ? [p.image] : [],
     },
   }

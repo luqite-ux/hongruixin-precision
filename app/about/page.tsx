@@ -3,7 +3,7 @@ import { PageHero, SectionHeading } from '@/components/site/page-hero'
 import { FacilityGallery } from '@/components/site/facility-gallery'
 import { engineeringFacts } from '@/lib/engineering-reference'
 import { getFacilityMedia, getStorefrontTenant } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 import { siteTypographyStyle } from '@/lib/site-content/typography'
 
 const FONT_MAP = {
@@ -14,14 +14,13 @@ const FONT_MAP = {
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await siteContentMetadata('/about', 'en')
-  return {
-    title: cms.title ?? 'About',
-    description:
-      cms.description ??
+  return await buildPageMetadata({
+    path: '/about',
+    locale: 'en',
+    defaultTitle: 'About',
+    defaultDescription:
       'Suzhou Hong Ruixin Precision Technology Co., Ltd., established April 18, 2016 in Suzhou New District, Jiangsu. Integrated mold tooling and injection molding.',
-    ...(cms.robots ? { robots: cms.robots } : {}),
-  }
+  })
 }
 
 export default async function AboutPage() {

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { PageHero } from '@/components/site/page-hero'
 import { getArticleBySlug, getStorefrontTenant } from '@/lib/storefront-data'
-import { breadcrumbJsonLd, fitMetaDescription, normalizeSeoTitle } from '@/lib/seo-schema'
+import { breadcrumbJsonLd, fitMetaDescription, normalizeSeoTitle, siteOriginForTenant } from '@/lib/seo-schema'
 import { adapterConfig } from '@/lib/site-content/site-content'
 import { loadEntryRedirect } from '@/lib/site-content/transport'
 
@@ -15,16 +15,24 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const article = await getArticleBySlug(slug, 'en')
+  const [article, tenant] = await Promise.all([
+    getArticleBySlug(slug, 'en'),
+    getStorefrontTenant('en'),
+  ])
   if (!article) return {}
+  const origin = siteOriginForTenant(tenant)
+  const canonical = `${origin}/news/${article.slug}`
   const titleText = normalizeSeoTitle(article.seoTitle || article.title) ?? article.title
   const description = fitMetaDescription(article.seoDescription || article.excerpt) ?? article.excerpt
   return {
     title: { absolute: titleText },
     description,
+    alternates: { canonical },
     openGraph: {
       title: titleText,
       description,
+      url: canonical,
+      type: 'article',
       images: article.featuredImage ? [article.featuredImage] : [],
     },
   }

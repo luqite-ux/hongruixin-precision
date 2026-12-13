@@ -3,19 +3,18 @@ import Link from 'next/link'
 import { PageHero, SectionHeading } from '@/components/site/page-hero'
 import { FacilityGallery } from '@/components/site/facility-gallery'
 import { getCategories, getFacilityMedia } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await siteContentMetadata('/industries', 'en')
-  return {
-    title: cms.title ?? 'Industries',
-    description:
-      cms.description ??
+  return await buildPageMetadata({
+    path: '/industries',
+    locale: 'en',
+    defaultTitle: 'Industries',
+    defaultDescription:
       'Automotive, smart home appliances, OA industrial control and medical fluid molding, paired with our resin selection guide and showroom sample cabinets.',
-    ...(cms.robots ? { robots: cms.robots } : {}),
-  }
+  })
 }
 
 const materialGuide = [

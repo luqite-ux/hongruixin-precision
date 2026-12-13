@@ -8,19 +8,18 @@ import {
   getProducts,
   getStorefrontTenant,
 } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await siteContentMetadata('/contact', 'en')
-  return {
-    title: cms.title ?? 'Contact',
-    description:
-      cms.description ??
+  return await buildPageMetadata({
+    path: '/contact',
+    locale: 'en',
+    defaultTitle: 'Contact',
+    defaultDescription:
       'Request an engineering quote from Suzhou Hong Ruixin Precision Technology. MOQ 2,000 pcs, up to 5 custom T0 samples.',
-    ...(cms.robots ? { robots: cms.robots } : {}),
-  }
+  })
 }
 
 export default async function ContactPage() {

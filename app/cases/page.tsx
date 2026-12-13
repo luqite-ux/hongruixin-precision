@@ -3,19 +3,18 @@ import Link from 'next/link'
 import { PageHero, SectionHeading } from '@/components/site/page-hero'
 import { partnerCases, partnerEcosystem } from '@/lib/engineering-reference'
 import { getProducts } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await siteContentMetadata('/cases', 'en')
-  return {
-    title: cms.title ?? 'Cases',
-    description:
-      cms.description ??
+  return await buildPageMetadata({
+    path: '/cases',
+    locale: 'en',
+    defaultTitle: 'Cases',
+    defaultDescription:
       'Customer programs and verified platform fitments including INVT, Canny Elevator, Dreame, ECOVACS, Roborock, Narwal and Mijia.',
-    ...(cms.robots ? { robots: cms.robots } : {}),
-  }
+  })
 }
 
 export default async function CasesPage() {

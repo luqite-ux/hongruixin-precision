@@ -3,19 +3,18 @@ import { Suspense } from 'react'
 import { PageHero } from '@/components/site/page-hero'
 import { ProductCatalog } from '@/components/product/product-catalog'
 import { getCategories, getProducts } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await siteContentMetadata('/products', 'en')
-  return {
-    title: cms.title ?? 'Products',
-    description:
-      cms.description ??
+  return await buildPageMetadata({
+    path: '/products',
+    locale: 'en',
+    defaultTitle: 'Products',
+    defaultDescription:
       '14 precision injection molded parts across automotive, smart home, industrial control and medical fluid control. MOQ 2,000 pcs.',
-    ...(cms.robots ? { robots: cms.robots } : {}),
-  }
+  })
 }
 
 export default async function ProductsPage({

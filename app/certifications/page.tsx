@@ -3,19 +3,18 @@ import { PageHero, SectionHeading } from '@/components/site/page-hero'
 import { CertificateGallery } from '@/components/site/certificate-gallery'
 import { FacilityGallery } from '@/components/site/facility-gallery'
 import { getFacilityMedia } from '@/lib/storefront-data'
-import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { getSiteContent, buildPageMetadata } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await siteContentMetadata('/certifications', 'en')
-  return {
-    title: cms.title ?? 'Certifications',
-    description:
-      cms.description ??
+  return await buildPageMetadata({
+    path: '/certifications',
+    locale: 'en',
+    defaultTitle: 'Certifications',
+    defaultDescription:
       'IATF 16949:2016, 2025 Jiangsu Gazelle Enterprise, High-Tech Enterprise, Private Technology Enterprise, Business License and honor plaques.',
-    ...(cms.robots ? { robots: cms.robots } : {}),
-  }
+  })
 }
 
 const scope = [
