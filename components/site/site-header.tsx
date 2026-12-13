@@ -73,6 +73,9 @@ export function SiteHeader({
     href === '/' ? pathname === '/' : pathname.startsWith(href)
 
   const linkTypography = siteTypographyStyle(navItemStyles, 'label', FONT_MAP)
+  const styleFor = (link: NavItem) =>
+    (link.id ? siteTypographyStyle(navItemStyles, `links.${link.id}.label`, FONT_MAP) : undefined) ??
+    linkTypography
 
   return (
     <header
@@ -101,7 +104,7 @@ export function SiteHeader({
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  style={linkTypography}
+                  style={styleFor(link)}
                   className={cn(
                     'hq-typography flex min-h-11 items-center rounded-md pl-2.5 pr-1 text-sm font-medium transition-colors hover:text-primary',
                     isActive(link.href) ? 'text-primary' : 'text-foreground',
@@ -211,7 +214,7 @@ export function SiteHeader({
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  style={linkTypography}
+                  style={styleFor(link)}
                   className={cn(
                     'hq-typography flex min-h-12 items-center border-b border-border text-base font-medium',
                     isActive(link.href) && 'text-primary',

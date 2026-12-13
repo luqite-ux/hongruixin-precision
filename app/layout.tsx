@@ -80,9 +80,10 @@ export default async function RootLayout({
     .find((p) => p.path === '/')
     ?.modules.find((m) => m.type === 'navigation')
   const navRows = Array.isArray(navModule?.values?.links)
-    ? (navModule.values.links as { label?: string; href?: string }[])
+    ? (navModule.values.links as { id?: string; label?: string; href?: string }[])
         .filter((l) => l.label && l.href)
         .map((l) => ({
+          id: l.id ? String(l.id) : undefined,
           label: String(l.label),
           href: String(l.href),
           mega: l.href === '/products',

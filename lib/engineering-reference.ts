@@ -125,20 +125,21 @@ export interface FacilityMediaMap {
 }
 
 export interface NavItem {
+  id?: string
   label: string
   href: string
   mega?: boolean
 }
 
 export const defaultNavLinks: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Products', href: '/products', mega: true },
-  { label: 'Capabilities', href: '/capabilities' },
-  { label: 'Industries', href: '/industries' },
-  { label: 'Cases', href: '/cases' },
-  { label: 'Certifications', href: '/certifications' },
-  { label: 'About', href: '/about' },
-  { label: 'News', href: '/news' },
+  { id: 'nav-home', label: 'Home', href: '/' },
+  { id: 'nav-products', label: 'Products', href: '/products', mega: true },
+  { id: 'nav-capabilities', label: 'Capabilities', href: '/capabilities' },
+  { id: 'nav-industries', label: 'Industries', href: '/industries' },
+  { id: 'nav-cases', label: 'Cases', href: '/cases' },
+  { id: 'nav-certifications', label: 'Certifications', href: '/certifications' },
+  { id: 'nav-about', label: 'About', href: '/about' },
+  { id: 'nav-news', label: 'News', href: '/news' },
 ]
 
 export const engineeringFacts = {
