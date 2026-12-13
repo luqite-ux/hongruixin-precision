@@ -41,19 +41,30 @@ export function CapabilitiesBento({
               </div>
             </article>
             <article className={`${cell} lg:col-span-3`}>
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <img
-                  src={moldingLineUrl}
-                  alt="Line of 50T–1000T injection molding machines with servo robotics"
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover sm:w-2/5"
-                />
-                <div className="p-6 sm:pl-0">
-                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 2</p>
-                  <h3 className="mt-1 text-xl font-semibold">50T–1000T precision pressing</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Up to <span className="font-mono text-foreground">20,000,000 pcs/month</span> across
-                    multi-tonnage automated presses.
+              <div className="flex h-full flex-col sm:flex-row">
+                <div className="relative aspect-[4/3] w-full shrink-0 sm:aspect-auto sm:h-full sm:w-[44%]">
+                  <img
+                    src={moldingLineUrl}
+                    alt="Line of 50T–1000T injection molding machines with servo robotics"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 2</p>
+                    <h3 className="mt-1 text-xl font-semibold">50T–1000T precision pressing</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Up to <span className="font-mono text-foreground">20,000,000 pcs/month</span> across
+                      multi-tonnage automated presses with servo robotic take-out.
+                    </p>
+                    <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
+                      <li>• Resins: PP, ABS, PC, POM, PA66+GF, TPE &amp; LSR</li>
+                      <li>• Multi-cavity, thin-wall &amp; brass insert molding</li>
+                    </ul>
+                  </div>
+                  <p className="mt-4 border-t border-border pt-3 font-mono text-xs text-muted-foreground">
+                    Standard MOQ 2,000 pcs · IATF 16949:2016
                   </p>
                 </div>
               </div>

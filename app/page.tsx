@@ -65,7 +65,7 @@ export default async function HomePage() {
     : undefined
 
   const moldBayUrl = media.moldBay[0]?.url || media.equipment[0]?.url || media.banners[0]
-  const moldingLineUrl = media.productionLine[0]?.url || media.equipment[1]?.url || media.banners[0]
+  const moldingLineUrl = media.equipment[0]?.url || media.productionLine[0]?.url || media.banners[0]
 
   const allFaqItems = faqCategories.flatMap((c) => c.items)
   const schemas = [

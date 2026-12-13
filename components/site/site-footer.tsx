@@ -20,15 +20,15 @@ export function SiteFooter({
   const cleanLegalName = stripTrailingDot(tenant.legalName)
   return (
     <footer className="relative z-10 border-t border-border bg-background">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 md:grid-cols-2 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
-        <div className="flex flex-col gap-4">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-12 md:grid-cols-2 md:px-8 lg:grid-cols-[1.45fr_1.15fr_1.1fr_1.35fr]">
+        <div className="flex flex-col gap-3.5">
           <Link href="/" className="inline-flex min-h-11 items-center" aria-label="Home">
             <img
               src={tenant.logoUrl}
               alt={tenant.brandLockup}
-              width={280}
-              height={36}
-              className="h-9 w-auto max-w-full object-contain"
+              width={240}
+              height={40}
+              className="h-10 w-auto max-w-full object-contain"
             />
           </Link>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -38,13 +38,13 @@ export function SiteFooter({
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold">Company</h2>
-          <ul className="flex flex-col">
+          <h2 className="mb-3.5 text-sm font-semibold text-foreground">Company</h2>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
             {navLinks.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-primary"
+                  className="flex min-h-9 items-center text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {l.label}
                 </Link>
@@ -53,7 +53,7 @@ export function SiteFooter({
             <li>
               <Link
                 href="/contact"
-                className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-primary"
+                className="flex min-h-9 items-center text-sm text-muted-foreground transition-colors hover:text-primary"
               >
                 Contact
               </Link>
@@ -62,13 +62,13 @@ export function SiteFooter({
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold">Product categories</h2>
-          <ul className="flex flex-col">
+          <h2 className="mb-3.5 text-sm font-semibold text-foreground">Product categories</h2>
+          <ul className="flex flex-col gap-1">
             {categories.map((c) => (
               <li key={c.slug}>
                 <Link
                   href={`/products?category=${c.slug}`}
-                  className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-primary"
+                  className="flex min-h-9 items-center text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {c.name}
                 </Link>
@@ -78,16 +78,16 @@ export function SiteFooter({
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold">Contact</h2>
-          <ul className="flex flex-col gap-3 text-sm text-muted-foreground">
-            <li className="flex gap-3">
+          <h2 className="mb-3.5 text-sm font-semibold text-foreground">Contact</h2>
+          <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
+            <li className="flex gap-2.5">
               <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <span className="leading-relaxed">{tenant.contactAddress}</span>
             </li>
             <li>
               <a
                 href={`tel:${tenant.contactPhone.replace(/[^+\d]/g, '')}`}
-                className="flex min-h-11 items-center gap-3 font-mono hover:text-primary"
+                className="flex min-h-9 items-center gap-2.5 font-mono transition-colors hover:text-primary"
               >
                 <Phone className="size-4 shrink-0 text-primary" aria-hidden="true" />
                 {tenant.contactPhone}
@@ -96,7 +96,7 @@ export function SiteFooter({
             <li>
               <a
                 href={`mailto:${tenant.contactEmail}`}
-                className="flex min-h-11 items-center gap-3 hover:text-primary"
+                className="flex min-h-9 items-center gap-2.5 transition-colors hover:text-primary"
               >
                 <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
                 {tenant.contactEmail}

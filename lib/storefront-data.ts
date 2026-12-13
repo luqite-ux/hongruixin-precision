@@ -117,7 +117,7 @@ export const getStorefrontTenant = unstable_cache(
       ),
       logoUrl:
         data.logo_url ||
-        'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/hongruixin-precision/media/brand/logo-horizontal.png',
+        'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/hongruixin-precision/media/brand/logo-horizontal-en.png',
       faviconUrl:
         data.favicon_url ||
         'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/hongruixin-precision/media/brand/icon-192.png',
