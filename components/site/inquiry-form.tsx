@@ -1,79 +1,75 @@
 'use client'
 
-import { useEffect, useId, useState, type FormEvent } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { useId, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { categories, products } from '@/lib/data'
-import { company } from '@/lib/site'
-
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-
-interface Captcha {
-  glyphs: { ch: string; rotate: number; dy: number }[]
-  lines: [number, number, number, number][]
-}
-
-function makeCaptcha(): Captcha {
-  const glyphs = Array.from({ length: 4 }, () => ({
-    ch: ALPHABET[Math.floor(Math.random() * ALPHABET.length)],
-    rotate: Math.round(Math.random() * 36 - 18),
-    dy: Math.round(Math.random() * 8 - 4),
-  }))
-  const lines = Array.from({ length: 5 }, () => [
-    Math.round(Math.random() * 160),
-    Math.round(Math.random() * 52),
-    Math.round(Math.random() * 160),
-    Math.round(Math.random() * 52),
-  ]) as Captcha['lines']
-  return { glyphs, lines }
-}
+import { InquiryCaptchaField } from '@/components/site/inquiry-captcha-field'
+import type { StorefrontCategory, StorefrontProduct } from '@/lib/engineering-reference'
 
 const labelClass = 'mb-1.5 block text-sm font-medium'
 const selectClass =
   'h-11 w-full rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm'
 
-export function InquiryForm({ defaultProduct }: { defaultProduct?: string }) {
+export function InquiryForm({
+  categories,
+  products,
+  contactEmail,
+  defaultProduct,
+}: {
+  categories: StorefrontCategory[]
+  products: StorefrontProduct[]
+  contactEmail: string
+  defaultProduct?: string
+}) {
   const uid = useId()
-  const [captcha, setCaptcha] = useState<Captcha | null>(null)
-  const [answer, setAnswer] = useState('')
+  const [refreshKey, setRefreshKey] = useState(0)
+  const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sent, setSent] = useState(false)
 
-  useEffect(() => {
-    setCaptcha(makeCaptcha())
-  }, [])
-
-  const code = captcha?.glyphs.map((g) => g.ch).join('') ?? ''
-  const refresh = () => {
-    setCaptcha(makeCaptcha())
-    setAnswer('')
-  }
-
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const form = new FormData(e.currentTarget)
-    if (answer.trim().toUpperCase() !== code) {
-      setError('The characters do not match the image. Please try again.')
-      refresh()
-      return
-    }
+    if (submitting) return
     setError(null)
+
+    const formEl = e.currentTarget
+    const form = new FormData(formEl)
     const get = (k: string) => String(form.get(k) ?? '').trim()
-    const subject = `Quote request: ${get('interest') || 'General inquiry'} - ${get('company')}`
-    const body = [
-      `Name: ${get('name')}`,
-      `Company: ${get('company')}`,
-      `Email: ${get('email')}`,
-      `Phone: ${get('phone')}`,
-      `Interest: ${get('interest')}`,
-      `Estimated annual volume: ${get('volume')}`,
-      '',
-      get('message'),
-    ].join('\n')
-    window.location.href = `${company.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+
+    const payload = {
+      name: get('name'),
+      company: get('company'),
+      email: get('email'),
+      phone: get('phone'),
+      interest: get('interest') || 'General inquiry',
+      volume: get('volume') || 'Not specified',
+      message: get('message'),
+      captchaAnswer: get('captchaAnswer'),
+      captchaToken: get('captchaToken'),
+      captchaScope: get('captchaScope'),
+    }
+
+    setSubmitting(true)
+    try {
+      const response = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const data = (await response.json()) as { ok?: boolean; error?: string }
+      if (!response.ok || !data.ok) {
+        setError(data.error || 'Submission could not be completed. Please try again.')
+        setRefreshKey((k) => k + 1)
+        return
+      }
+      setSent(true)
+    } catch {
+      setError('Network error while sending your inquiry. Please retry.')
+      setRefreshKey((k) => k + 1)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (sent) {
@@ -82,14 +78,15 @@ export function InquiryForm({ defaultProduct }: { defaultProduct?: string }) {
         role="status"
         className="rounded-lg border border-border bg-card p-6 text-sm leading-relaxed"
       >
-        <h3 className="mb-2 text-lg font-semibold">Your quote request is ready</h3>
+        <h3 className="mb-2 text-lg font-semibold text-foreground">
+          Quote inquiry received
+        </h3>
         <p className="text-muted-foreground">
-          Your email application should now show a prepared message to{' '}
-          <a className="font-medium text-primary" href={company.emailHref}>
-            {company.email}
+          Your engineering specification inquiry has been recorded for our engineering desk at{' '}
+          <a className="font-medium text-primary" href={`mailto:${contactEmail}`}>
+            {contactEmail}
           </a>
-          . Attach your 3D files and drawings, then send. Our engineers reply with a
-          manufacturability review.
+          . If you have 3D STEP/IGES files to share right away, reply directly to that email.
         </p>
         <Button
           type="button"
@@ -97,11 +94,11 @@ export function InquiryForm({ defaultProduct }: { defaultProduct?: string }) {
           className="mt-4 min-h-11"
           onClick={() => {
             setSent(false)
-            setAnswer('')
-            setCaptcha(makeCaptcha())
+            setError(null)
+            setRefreshKey((k) => k + 1)
           }}
         >
-          Prepare another request
+          Send another inquiry
         </Button>
       </div>
     )
@@ -111,7 +108,6 @@ export function InquiryForm({ defaultProduct }: { defaultProduct?: string }) {
     <form
       onSubmit={onSubmit}
       className="grid gap-4 rounded-lg border border-border bg-card p-5 md:p-6"
-      noValidate={false}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -159,10 +155,11 @@ export function InquiryForm({ defaultProduct }: { defaultProduct?: string }) {
             id={`${uid}-interest`}
             name="interest"
             defaultValue={defaultProduct ?? ''}
+            required
             className={selectClass}
           >
             <option value="">Select an option</option>
-            <option>Mold design and tooling</option>
+            <option value="Mold design and tooling">Mold design and tooling</option>
             {categories.map((c) => (
               <optgroup key={c.slug} label={c.name}>
                 {products
@@ -174,21 +171,29 @@ export function InquiryForm({ defaultProduct }: { defaultProduct?: string }) {
                   ))}
               </optgroup>
             ))}
-            <option>Other custom part</option>
+            <option value="Other custom molded part">Other custom molded part</option>
           </select>
         </div>
         <div>
           <label htmlFor={`${uid}-volume`} className={labelClass}>
             Estimated annual volume
           </label>
-          <select id={`${uid}-volume`} name="volume" className={selectClass} defaultValue="">
+          <select
+            id={`${uid}-volume`}
+            name="volume"
+            className={selectClass}
+            defaultValue=""
+            required
+          >
             <option value="">Select a range</option>
-            <option>Under 100,000 pcs</option>
-            <option>100,000 to 1,000,000 pcs</option>
-            <option>Over 1,000,000 pcs</option>
+            <option value="2,000 to 50,000 pcs">2,000 to 50,000 pcs</option>
+            <option value="50,000 to 500,000 pcs">50,000 to 500,000 pcs</option>
+            <option value="500,000 to 2,000,000 pcs">500,000 to 2,000,000 pcs</option>
+            <option value="Over 2,000,000 pcs">Over 2,000,000 pcs</option>
           </select>
         </div>
       </div>
+
       <div>
         <label htmlFor={`${uid}-message`} className={labelClass}>
           Project details
@@ -198,87 +203,30 @@ export function InquiryForm({ defaultProduct }: { defaultProduct?: string }) {
           name="message"
           required
           rows={4}
-          placeholder="Material, colour, target quantity and delivery location. Attach drawings in your email."
+          placeholder="Material, surface finish, target tolerance, quantity and delivery destination."
         />
       </div>
 
-      <div className="grid gap-2">
-        <label htmlFor={`${uid}-captcha`} className={labelClass}>
-          Type the 4 characters shown
-        </label>
-        <div className="flex flex-wrap items-center gap-3">
-          <div
-            role="img"
-            aria-label="Graphic CAPTCHA with 4 characters"
-            className="h-[52px] w-[160px] overflow-hidden rounded-md border border-input bg-background"
-          >
-            {captcha ? (
-              <svg viewBox="0 0 160 52" className="size-full" aria-hidden="true">
-                {captcha.lines.map((l, i) => (
-                  <line
-                    key={i}
-                    x1={l[0]}
-                    y1={l[1]}
-                    x2={l[2]}
-                    y2={l[3]}
-                    stroke="#00A8E8"
-                    strokeOpacity="0.55"
-                    strokeWidth="1.2"
-                  />
-                ))}
-                {captcha.glyphs.map((g, i) => (
-                  <text
-                    key={i}
-                    x={22 + i * 38}
-                    y={34 + g.dy}
-                    fontSize="26"
-                    fontWeight="700"
-                    textAnchor="middle"
-                    fill="#0A1628"
-                    fontFamily="var(--font-jetbrains), monospace"
-                    transform={`rotate(${g.rotate} ${22 + i * 38} 26)`}
-                  >
-                    {g.ch}
-                  </text>
-                ))}
-              </svg>
-            ) : null}
-          </div>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={refresh}
-            aria-label="Get a new CAPTCHA image"
-            className="size-11"
-          >
-            <RefreshCw className="size-4" />
-          </Button>
-          <Input
-            id={`${uid}-captcha`}
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            required
-            maxLength={4}
-            autoComplete="off"
-            inputMode="text"
-            className="h-11 w-32 font-mono uppercase tracking-[0.3em]"
-            aria-describedby={error ? `${uid}-captcha-error` : undefined}
-          />
-        </div>
-        {error && (
-          <p id={`${uid}-captcha-error`} role="alert" className="text-sm text-destructive">
-            {error}
-          </p>
-        )}
-      </div>
+      <InquiryCaptchaField refreshKey={refreshKey} />
 
-      <Button type="submit" className="min-h-12 w-full bg-primary text-base font-semibold hover:bg-brand-deep">
-        Request a Quote
+      {error ? (
+        <p
+          role="alert"
+          className="rounded-md border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-sm text-destructive"
+        >
+          {error}
+        </p>
+      ) : null}
+
+      <Button
+        type="submit"
+        disabled={submitting}
+        className="min-h-12 w-full bg-primary text-base font-semibold hover:bg-brand-deep"
+      >
+        {submitting ? 'Submitting inquiry...' : 'Request a Quote'}
       </Button>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Submitting prepares an email to our engineering desk. MOQ is 2,000 pcs. Standard batch
-        delivery is 7–10 days.
+        MOQ is 2,000 pcs per part number. Up to 5 T0 evaluation samples per signed contract; batch delivery in 7–10 days.
       </p>
     </form>
   )

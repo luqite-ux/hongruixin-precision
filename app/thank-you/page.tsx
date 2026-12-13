@@ -2,15 +2,18 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CheckCircle2 } from 'lucide-react'
 import { PageHero } from '@/components/site/page-hero'
-import { company, facts } from '@/lib/site'
+import { engineeringFacts } from '@/lib/engineering-reference'
+import { getStorefrontTenant } from '@/lib/storefront-data'
 
 export const metadata: Metadata = {
   title: 'Inquiry Received',
-  description: 'Engineering quote request confirmation from Suzhou Hong Ruixin Precision Technology Co., Ltd.',
+  description:
+    'Engineering quote request confirmation from Suzhou Hong Ruixin Precision Technology Co., Ltd.',
   robots: { index: false, follow: false },
 }
 
-export default function ThankYouPage() {
+export default async function ThankYouPage() {
+  const tenant = await getStorefrontTenant('en')
   return (
     <>
       <PageHero
@@ -29,10 +32,10 @@ export default function ThankYouPage() {
             <h2 className="mt-4 text-2xl font-semibold">Next steps for DFM and sampling</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               For STEP/IGES CAD files or tolerance callouts, reach our engineering team at{' '}
-              <a href={company.emailHref} className="font-medium text-primary hover:underline">
-                {company.email}
+              <a href={`mailto:${tenant.contactEmail}`} className="font-medium text-primary hover:underline">
+                {tenant.contactEmail}
               </a>{' '}
-              or call <span className="font-mono">{company.phone}</span>. New tooling T0 sampling runs {facts.toolingLead}.
+              or call <span className="font-mono">{tenant.contactPhone}</span>. New tooling T0 sampling runs {engineeringFacts.toolingLead}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "guardVersion": "1",
+  "guardFiles": ["lib/service-status.ts"],
+  "integrationFiles": ["proxy.ts"],
+  "dependencyFiles": [
+    "lib/admin-session.ts",
+    "lib/site-content/preview-protection.ts"
+  ],
+  "publicRoutes": [
+    "/",
+    "/products",
+    "/products/dual-layer-suction-filter-plate",
+    "/capabilities",
+    "/industries",
+    "/cases",
+    "/certifications",
+    "/about",
+    "/news",
+    "/contact",
+    "/thank-you"
+  ]
+}

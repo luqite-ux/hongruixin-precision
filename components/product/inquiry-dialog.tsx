@@ -9,8 +9,19 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { InquiryForm } from '@/components/site/inquiry-form'
+import type { StorefrontCategory, StorefrontProduct } from '@/lib/engineering-reference'
 
-export function InquiryDialog({ productName }: { productName: string }) {
+export function InquiryDialog({
+  productName,
+  categories,
+  products,
+  contactEmail,
+}: {
+  productName: string
+  categories: StorefrontCategory[]
+  products: StorefrontProduct[]
+  contactEmail: string
+}) {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -18,10 +29,15 @@ export function InquiryDialog({ productName }: { productName: string }) {
           Request a Quote
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[92vh] overflow-y-auto overscroll-contain sm:max-w-2xl">
         <DialogTitle className="text-xl font-semibold">Request a quote</DialogTitle>
         <DialogDescription>{productName}</DialogDescription>
-        <InquiryForm defaultProduct={productName} />
+        <InquiryForm
+          categories={categories}
+          products={products}
+          contactEmail={contactEmail}
+          defaultProduct={productName}
+        />
       </DialogContent>
     </Dialog>
   )

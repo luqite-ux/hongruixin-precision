@@ -4,11 +4,32 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import { assets, navLinks } from '@/lib/site'
-import { categories } from '@/lib/data'
+import {
+  defaultNavLinks,
+  type NavItem,
+  type StorefrontCategory,
+} from '@/lib/engineering-reference'
+import { siteTypographyStyle } from '@/lib/site-content/typography'
 import { cn } from '@/lib/utils'
 
-export function SiteHeader() {
+const FONT_MAP = {
+  'site-sans': 'var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif',
+  'site-mono': 'var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace',
+}
+
+export function SiteHeader({
+  logoUrl,
+  brandLockup,
+  categories,
+  navLinks = defaultNavLinks,
+  navItemStyles,
+}: {
+  logoUrl: string
+  brandLockup: string
+  categories: StorefrontCategory[]
+  navLinks?: NavItem[]
+  navItemStyles?: Record<string, Record<string, unknown>>
+}) {
   const pathname = usePathname()
   const [megaOpen, setMegaOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -51,6 +72,8 @@ export function SiteHeader() {
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href)
 
+  const linkTypography = siteTypographyStyle(navItemStyles, 'label', FONT_MAP)
+
   return (
     <header
       ref={headerRef}
@@ -60,11 +83,11 @@ export function SiteHeader() {
         <Link
           href="/"
           className="flex min-h-11 shrink-0 items-center"
-          aria-label="Hong Ruixin Precision Technology Co., LTD - Home"
+          aria-label={`${brandLockup} - Home`}
         >
           <img
-            src={assets.logoHorizontal}
-            alt="Hong Ruixin Precision Technology Co., LTD"
+            src={logoUrl}
+            alt={brandLockup}
             className="h-10 w-auto max-w-[min(260px,62vw)] object-contain xl:h-11 xl:max-w-none"
             width={300}
             height={44}
@@ -73,13 +96,14 @@ export function SiteHeader() {
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
           {navLinks.map((link) =>
-            'mega' in link && link.mega ? (
+            link.mega || link.href === '/products' ? (
               <div key={link.href} className="flex items-center">
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
+                  style={linkTypography}
                   className={cn(
-                    'flex min-h-11 items-center rounded-md pl-2.5 pr-1 text-sm font-medium transition-colors hover:text-primary',
+                    'hq-typography flex min-h-11 items-center rounded-md pl-2.5 pr-1 text-sm font-medium transition-colors hover:text-primary',
                     isActive(link.href) ? 'text-primary' : 'text-foreground',
                   )}
                 >
@@ -107,8 +131,9 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? 'page' : undefined}
+                style={linkTypography}
                 className={cn(
-                  'flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors hover:text-primary',
+                  'hq-typography flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors hover:text-primary',
                   isActive(link.href) ? 'text-primary' : 'text-foreground',
                 )}
               >
@@ -162,7 +187,7 @@ export function SiteHeader() {
             ))}
             <div className="col-span-4 flex items-center justify-between border-t border-border pt-5">
               <p className="text-sm text-muted-foreground">
-                14 representative parts across four industry verticals.
+                14 representative precision parts across four industry verticals.
               </p>
               <Link
                 href="/products"
@@ -186,14 +211,15 @@ export function SiteHeader() {
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
+                  style={linkTypography}
                   className={cn(
-                    'flex min-h-12 items-center border-b border-border text-base font-medium',
+                    'hq-typography flex min-h-12 items-center border-b border-border text-base font-medium',
                     isActive(link.href) && 'text-primary',
                   )}
                 >
                   {link.label}
                 </Link>
-                {'mega' in link && link.mega && (
+                {(link.mega || link.href === '/products') && (
                   <ul className="border-b border-border py-2 pl-4">
                     {categories.map((cat) => (
                       <li key={cat.slug}>

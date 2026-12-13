@@ -1,11 +1,40 @@
 import type { MetadataRoute } from 'next'
-import { products } from '@/lib/data'
-import { SITE_URL } from '@/lib/site'
+import {
+  getArticles,
+  getProducts,
+  getStorefrontTenant,
+} from '@/lib/storefront-data'
+import { siteOriginForTenant } from '@/lib/seo-schema'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['', '/products', '/capabilities', '/industries', '/cases', '/certifications', '/about', '/news', '/contact']
+export const revalidate = 60
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [tenant, products, articles] = await Promise.all([
+    getStorefrontTenant('en'),
+    getProducts('en'),
+    getArticles('en'),
+  ])
+  const origin = siteOriginForTenant(tenant)
+  const routes = [
+    '',
+    '/products',
+    '/capabilities',
+    '/industries',
+    '/cases',
+    '/certifications',
+    '/about',
+    '/news',
+    '/contact',
+  ]
   return [
-    ...routes.map((r) => ({ url: `${SITE_URL}${r}`, changeFrequency: 'monthly' as const })),
-    ...products.map((p) => ({ url: `${SITE_URL}/products/${p.slug}`, changeFrequency: 'monthly' as const })),
+    ...routes.map((r) => ({ url: `${origin}${r}`, changeFrequency: 'monthly' as const })),
+    ...products.map((p) => ({
+      url: `${origin}/products/${p.slug}`,
+      changeFrequency: 'monthly' as const,
+    })),
+    ...articles.map((a) => ({
+      url: `${origin}/news/${a.slug}`,
+      changeFrequency: 'monthly' as const,
+    })),
   ]
 }

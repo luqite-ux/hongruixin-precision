@@ -1,16 +1,35 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { categories, products, resinGroups, type CategorySlug, type ResinGroup } from '@/lib/data'
+import {
+  resinGroups,
+  type CategorySlug,
+  type ResinGroup,
+  type StorefrontCategory,
+  type StorefrontProduct,
+} from '@/lib/engineering-reference'
 import { cn } from '@/lib/utils'
 import { ProductCard } from './product-card'
 
-export function ProductCatalog({ initialCategory }: { initialCategory?: string }) {
+export function ProductCatalog({
+  categories,
+  products,
+  initialCategory,
+}: {
+  categories: StorefrontCategory[]
+  products: StorefrontProduct[]
+  initialCategory?: string
+}) {
   const valid = categories.some((c) => c.slug === initialCategory)
   const [category, setCategory] = useState<CategorySlug | 'all'>(
     valid ? (initialCategory as CategorySlug) : 'all',
   )
   const [resin, setResin] = useState<ResinGroup | 'all'>('all')
+
+  const catMap = useMemo(
+    () => new Map(categories.map((c) => [c.slug, c])),
+    [categories],
+  )
 
   const visible = useMemo(
     () =>
@@ -19,7 +38,7 @@ export function ProductCatalog({ initialCategory }: { initialCategory?: string }
           (category === 'all' || p.category === category) &&
           (resin === 'all' || p.resin === resin),
       ),
-    [category, resin],
+    [products, category, resin],
   )
 
   const chip = (active: boolean) =>
@@ -44,7 +63,7 @@ export function ProductCatalog({ initialCategory }: { initialCategory?: string }
               onClick={() => setCategory('all')}
               className={chip(category === 'all')}
             >
-              All categories
+              All categories ({products.length})
             </button>
             {categories.map((c) => (
               <button
@@ -93,18 +112,15 @@ export function ProductCatalog({ initialCategory }: { initialCategory?: string }
       </p>
 
       {visible.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border p-10 text-center">
-          <p className="font-medium">No parts match this combination.</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Try another resin, or send us your drawing for a custom part.
-          </p>
+        <div className="rounded-lg border border-border p-8 text-center">
+          <p className="text-base font-medium">No parts match that filter pair.</p>
           <button
             type="button"
             onClick={() => {
               setCategory('all')
               setResin('all')
             }}
-            className="mt-4 inline-flex min-h-11 items-center rounded-md border border-border px-4 text-sm font-semibold hover:border-primary hover:text-primary"
+            className="mt-4 inline-flex min-h-11 items-center rounded-md border border-border px-4 text-sm font-medium hover:border-primary hover:text-primary"
           >
             Reset filters
           </button>
@@ -113,7 +129,7 @@ export function ProductCatalog({ initialCategory }: { initialCategory?: string }
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p) => (
             <li key={p.slug}>
-              <ProductCard product={p} />
+              <ProductCard product={p} category={catMap.get(p.category)} />
             </li>
           ))}
         </ul>

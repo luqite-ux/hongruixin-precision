@@ -1,0 +1,188 @@
+{
+  "pages": {
+    "home": {
+      "order": ["navigation", "hero", "stage", "seo"],
+      "modules": {
+        "navigation": {
+          "hidden": false,
+          "values": {
+            "links": [
+              { "id": "nav-home", "label": { "en": "Home" }, "href": "/" },
+              { "id": "nav-products", "label": { "en": "Products" }, "href": "/products" },
+              { "id": "nav-capabilities", "label": { "en": "Capabilities" }, "href": "/capabilities" },
+              { "id": "nav-industries", "label": { "en": "Industries" }, "href": "/industries" },
+              { "id": "nav-cases", "label": { "en": "Cases" }, "href": "/cases" },
+              { "id": "nav-certifications", "label": { "en": "Certifications" }, "href": "/certifications" },
+              { "id": "nav-about", "label": { "en": "About" }, "href": "/about" },
+              { "id": "nav-news", "label": { "en": "News" }, "href": "/news" }
+            ]
+          }
+        },
+        "hero": {
+          "hidden": false,
+          "values": {
+            "eyebrow": { "en": "50T–1000T press fleet" },
+            "headline": { "en": "Precision injection molding at production scale" },
+            "supporting_copy": {
+              "en": "Up to 20,000,000 pcs per month from one Suzhou facility, with mold engineering in-house."
+            },
+            "cta_label": { "en": "Explore Capabilities" },
+            "cta_href": "/capabilities",
+            "desktop_image": {
+              "assetId": "0ceea033-9d90-48ff-b27f-66df26c9dc44",
+              "alt": { "en": "Suzhou Hong Ruixin automated injection molding workshop and clean production floor" }
+            },
+            "mobile_image": {
+              "assetId": "0ceea033-9d90-48ff-b27f-66df26c9dc44",
+              "alt": { "en": "Suzhou Hong Ruixin automated injection molding workshop and clean production floor" }
+            }
+          }
+        },
+        "stage": {
+          "hidden": false,
+          "values": {
+            "heading": { "en": "Inspect the tooling and the part, in 3D" },
+            "subtitle": {
+              "en": "Orbit four representative components and tooling concepts. Switch between solid and wireframe, and preview resin colours."
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "Suzhou Hong Ruixin Precision Technology | Precision Injection Molding & Mold Engineering" },
+            "description": {
+              "en": "One-stop mold tooling, 50T–1000T precision injection molding up to 20,000,000 pcs/month, ultrasonic welding and assembly under IATF 16949."
+            }
+          }
+        }
+      }
+    },
+    "products": {
+      "order": ["intro", "seo"],
+      "modules": {
+        "intro": {
+          "hidden": false,
+          "values": {
+            "heading": { "en": "Precision molded parts across four industries" },
+            "subtitle": {
+              "en": "Filter by industry category and engineering resin. Every part is molded to customer drawing with MOQ 2,000 pcs."
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "Products | Hong Ruixin Precision Technology" },
+            "description": { "en": "14 precision injection molded parts across automotive, smart home, industrial control and medical fluid control." }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "order": ["intro", "seo"],
+      "modules": {
+        "intro": {
+          "hidden": false,
+          "values": {
+            "heading": { "en": "From mold design to export packing" },
+            "subtitle": {
+              "en": "Up to 20,000,000 pcs/month output, batch delivery in 7–10 days, and new tooling with T0 sampling in 30–35 days."
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "Capabilities | Hong Ruixin Precision Technology" },
+            "description": { "en": "50T to 1000T injection molding press fleet, CNC/EDM mold bay, ultrasonic welding and IATF 16949 inspection." }
+          }
+        }
+      }
+    },
+    "industries": {
+      "order": ["seo"],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "Industries | Hong Ruixin Precision Technology" },
+            "description": { "en": "Automotive, smart home appliances, OA industrial control and medical fluid control precision molding." }
+          }
+        }
+      }
+    },
+    "cases": {
+      "order": ["seo"],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "Cases | Hong Ruixin Precision Technology" },
+            "description": { "en": "Customer programs and verified fitments for INVT, Canny Elevator, Dreame, ECOVACS, Roborock, Narwal and Mijia." }
+          }
+        }
+      }
+    },
+    "certifications": {
+      "order": ["seo"],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "Certifications | Hong Ruixin Precision Technology" },
+            "description": { "en": "IATF 16949:2016, 2025 Jiangsu Gazelle Enterprise, High-Tech Enterprise, Private Technology Enterprise and PRC Business License." }
+          }
+        }
+      }
+    },
+    "about": {
+      "order": ["intro", "seo"],
+      "modules": {
+        "intro": {
+          "hidden": false,
+          "values": {
+            "heading": { "en": "A Suzhou molding and mold engineering partner" },
+            "subtitle": {
+              "en": "We combine in-house mold design, a 50T–1000T press fleet and secondary finishing under one roof in Suzhou New District."
+            },
+            "body_summary": {
+              "en": "Monthly production capacity reaches 20,000,000 pcs/month. Standard orders deliver in 7–10 days, with in-house export packaging and licensed customs documentation."
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "About | Hong Ruixin Precision Technology" },
+            "description": { "en": "Suzhou Hong Ruixin Precision Technology Co., Ltd., established April 18, 2016 in Suzhou New District, Jiangsu." }
+          }
+        }
+      }
+    },
+    "news": {
+      "order": ["seo"],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "News | Hong Ruixin Precision Technology" },
+            "description": { "en": "Company announcements and engineering updates from Suzhou Hong Ruixin Precision Technology." }
+          }
+        }
+      }
+    },
+    "contact": {
+      "order": ["seo"],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": { "en": "Contact | Hong Ruixin Precision Technology" },
+            "description": { "en": "Request an engineering quote from Suzhou Hong Ruixin Precision Technology. MOQ 2,000 pcs, up to 5 custom T0 samples." }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "domain": "hongruixin-precision.vercel.app",
+  "adapterVersion": "1",
+  "capabilities": ["preview"],
+  "modules": [
+    "home.navigation",
+    "home.hero",
+    "home.stage",
+    "home.seo",
+    "products.intro",
+    "products.seo",
+    "capabilities.intro",
+    "capabilities.seo",
+    "industries.seo",
+    "cases.seo",
+    "certifications.seo",
+    "about.intro",
+    "about.seo",
+    "news.seo",
+    "contact.seo"
+  ]
+}
