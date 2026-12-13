@@ -49,16 +49,26 @@ export function CapabilitiesBento() {
                 </div>
               </div>
             </article>
-            <article className={`${cell} p-6 lg:col-span-2`}>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 3</p>
-              <h3 className="mt-1 text-lg font-semibold">Secondary operations</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Ultrasonic welding, hot-melt staking, laser marking, pad and silk-screen printing.
+            <article className={`${cell} flex flex-col justify-between p-6 lg:col-span-2`}>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 3</p>
+                <h3 className="mt-1 text-lg font-semibold">Secondary finishing</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Ultrasonic welding, hot-melt staking, laser marking, pad printing for micro tactile keys, and silk-screen legends.
+                </p>
+              </div>
+              <p className="mt-4 font-mono text-xs text-muted-foreground">
+                In-line functional jig check
               </p>
             </article>
-            <article className={`${cell} p-6 lg:col-span-1`}>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 4</p>
-              <h3 className="mt-1 text-lg font-semibold">Assembly and warehouse</h3>
+            <article className={`${cell} flex flex-col justify-between p-6 lg:col-span-1`}>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 4</p>
+                <h3 className="mt-1 text-lg font-semibold">Assembly and logistics</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Zoned A–F racks and export packaging with <span className="font-mono text-foreground">7–10 days</span> batch delivery.
+                </p>
+              </div>
               <Link href="/capabilities" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary">
                 Full capabilities
               </Link>

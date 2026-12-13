@@ -42,11 +42,8 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="py-14 md:py-20">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 md:px-8 lg:grid-cols-[1fr_1.2fr]">
-          <div className="flex flex-col items-center justify-center gap-6 rounded-lg border border-border bg-background p-8">
-            <img src={assets.logoHorizontal} alt="Hong Ruixin Precision Technology Co., LTD" className="h-12 w-auto max-w-full object-contain" />
-            <img src={assets.moldingLine} alt="Automated injection molding floor at the Suzhou campus" loading="lazy" className="aspect-[4/3] w-full rounded-md border border-border object-cover" />
-          </div>
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 md:px-8 lg:grid-cols-2">
+          <img src={assets.moldingLine} alt="Automated injection molding floor at the Suzhou campus" loading="lazy" className="aspect-[4/3] w-full rounded-lg border border-border object-cover" />
           <div>
             <SectionHeading eyebrow="Campus" title="Production, tooling and warehouse together" />
             <img src={assets.moldBay} alt="Mold bay inside the Suzhou campus" loading="lazy" className="mb-4 aspect-[4/3] w-full rounded-lg border border-border object-cover" />

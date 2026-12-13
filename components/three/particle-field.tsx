@@ -38,8 +38,8 @@ export function ParticleField() {
 
     const texture = dotTexture()
     const layers = [
-      { count: 110, color: 0x00a8e8, size: 5, opacity: 0.5 },
-      { count: 50, color: 0x0077c8, size: 3.5, opacity: 0.4 },
+      { count: 90, color: 0x00a8e8, size: 4.5, opacity: 0.28 },
+      { count: 40, color: 0x0077c8, size: 3.0, opacity: 0.2 },
     ].map(({ count, color, size, opacity }) => {
       const positions = new Float32Array(count * 3)
       const speeds = new Float32Array(count)
@@ -81,8 +81,11 @@ export function ParticleField() {
     window.addEventListener('pointermove', onMove, { passive: true })
 
     let raf = 0
-    const tick = () => {
+    let lastTick = 0
+    const tick = (now = 0) => {
       raf = requestAnimationFrame(tick)
+      if (document.hidden || now - lastTick < 32) return
+      lastTick = now
       layers.forEach((l, li) => {
         for (let i = 0; i < l.count; i++) {
           l.positions[i * 3 + 1] += l.speeds[i]

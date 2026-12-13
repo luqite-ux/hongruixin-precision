@@ -94,7 +94,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-5 text-xs text-muted-foreground md:flex-row md:justify-between md:px-8">
-          <p>&copy; {new Date().getFullYear()} {company.legalName}. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {company.legalName.replace(/\.+$/, '')}. All rights reserved.</p>
           <p>Direct import and export authority licensed.</p>
         </div>
       </div>

@@ -56,7 +56,7 @@ export function Lightbox({
                 {item.caption ?? 'Select the image to toggle zoom.'}
               </DialogDescription>
             </div>
-            <div className="min-h-0 flex-1 overflow-auto bg-background">
+            <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-background">
               <button
                 type="button"
                 onClick={() => setZoomed((z) => !z)}

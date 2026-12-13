@@ -20,6 +20,8 @@ export const assets = {
   certGazelle: `${R2}/14-cert-jiangsu-gazelle.jpg`,
   certHighTech: `${R2}/15-cert-high-tech.jpg`,
   certLicense: `${R2}/16-cert-business-license.jpg`,
+  certPrivateTech: '/images/certs/cert-jiangsu-private-tech.jpg',
+  certCharity: '/images/certs/cert-honor-charity-2024.jpg',
   moldingLine: `${R2}/17-factory-molding-line.jpg`,
   moldBay: `${R2}/18-factory-mold-bay.jpg`,
   lobby: `${R2}/19-factory-lobby-wall.jpg`,

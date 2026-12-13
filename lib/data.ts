@@ -632,13 +632,15 @@ export const certificates: Certificate[] = [
     id: 'private-tech',
     title: 'Jiangsu Private Technology Enterprise',
     issuer: 'Province of Jiangsu',
-    detail: 'Certificate image is being prepared for publication.',
+    detail: 'Provincial recognition for technology-driven private manufacturing.',
+    image: assets.certPrivateTech,
   },
   {
     id: 'charity',
     title: '2024 Charity Honor Certificate',
     issuer: 'Community recognition',
-    detail: 'Certificate image is being prepared for publication.',
+    detail: 'Honored in 2024 for local community and public welfare contributions.',
+    image: assets.certCharity,
   },
 ]
 

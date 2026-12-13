@@ -54,9 +54,9 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur"
+      className="sticky top-0 z-50 border-b border-border bg-background"
     >
-      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-4 px-4 md:px-8">
+      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 md:px-8">
         <Link
           href="/"
           className="flex min-h-11 shrink-0 items-center"
@@ -65,9 +65,9 @@ export function SiteHeader() {
           <img
             src={assets.logoHorizontal}
             alt="Hong Ruixin Precision Technology Co., LTD"
-            className="h-8 w-auto max-w-[min(250px,62vw)] object-contain xl:h-9 xl:max-w-none"
-            width={280}
-            height={36}
+            className="h-10 w-auto max-w-[min(260px,62vw)] object-contain xl:h-11 xl:max-w-none"
+            width={300}
+            height={44}
           />
         </Link>
 
@@ -79,7 +79,7 @@ export function SiteHeader() {
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors hover:text-primary',
+                    'flex min-h-11 items-center rounded-md pl-2.5 pr-1 text-sm font-medium transition-colors hover:text-primary',
                     isActive(link.href) ? 'text-primary' : 'text-foreground',
                   )}
                 >
@@ -92,11 +92,11 @@ export function SiteHeader() {
                   aria-controls="mega-products"
                   aria-label="Toggle product categories menu"
                   onClick={() => setMegaOpen((v) => !v)}
-                  className="flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-primary"
+                  className="flex min-h-11 items-center justify-center rounded-md px-1.5 text-muted-foreground transition-colors hover:text-primary"
                 >
                   <ChevronDown
                     className={cn(
-                      'size-4 transition-transform duration-300',
+                      'size-3.5 transition-transform duration-300',
                       megaOpen && 'rotate-180',
                     )}
                   />
@@ -178,7 +178,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-[68px] bottom-0 overflow-y-auto border-t border-border bg-background xl:hidden"
+          className="fixed inset-x-0 top-[72px] z-50 h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-border bg-background xl:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col px-4 py-4">
             {navLinks.map((link) => (

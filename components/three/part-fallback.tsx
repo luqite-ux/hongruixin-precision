@@ -37,12 +37,12 @@ export function PartFallback({
 
   return (
     <svg
-      viewBox="0 0 400 300"
+      viewBox="0 -10 400 320"
       role="img"
       aria-label={`${info?.name} technical illustration, ${wire ? 'wireframe' : 'solid'} view`}
-      className="size-full"
+      className="h-full max-h-full w-auto max-w-full"
     >
-      <ellipse cx="200" cy="262" rx="140" ry="12" fill="#0A1628" fillOpacity="0.07" />
+      <ellipse cx="200" cy="272" rx="135" ry="11" fill="#0A1628" fillOpacity="0.07" />
       {part === 'gear' && (
         <g>
           <path d={gearPath(200, 140, 110, 96, 30)} {...common} />

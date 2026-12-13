@@ -58,7 +58,7 @@ export function HeroCarousel() {
     if (!playing || reduced) return
     const t = setInterval(() => setIndex((i) => (i + 1) % slides.length), 7000)
     return () => clearInterval(t)
-  }, [playing, reduced])
+  }, [playing, reduced, index])
 
   const go = (i: number) => setIndex((i + slides.length) % slides.length)
 
@@ -104,8 +104,8 @@ export function HeroCarousel() {
                   <div className="mx-auto w-full max-w-[1440px] md:px-8">
                     <div
                       className={cn(
-                        'md:w-[46%] lg:w-[40%]',
-                        s.side === 'right' ? 'md:ml-auto md:pr-4' : 'md:mr-auto',
+                        'md:w-[42%] lg:w-[36%]',
+                        s.side === 'right' ? 'md:ml-auto' : 'md:mr-auto',
                       )}
                     >
                       <p

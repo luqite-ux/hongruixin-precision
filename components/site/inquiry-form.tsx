@@ -32,7 +32,7 @@ function makeCaptcha(): Captcha {
 
 const labelClass = 'mb-1.5 block text-sm font-medium'
 const selectClass =
-  'h-11 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+  'h-11 w-full rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm'
 
 export function InquiryForm({ defaultProduct }: { defaultProduct?: string }) {
   const uid = useId()

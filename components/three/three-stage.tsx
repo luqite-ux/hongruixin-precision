@@ -17,7 +17,7 @@ interface Api {
 export function ThreeStage() {
   const [part, setPart] = useState<PartId>('gear')
   const [wire, setWire] = useState(false)
-  const [resin, setResin] = useState<ResinId>('natural')
+  const [resin, setResin] = useState<ResinId>('cobalt')
   const [reduced, setReduced] = useState<boolean | null>(null)
   const [optIn, setOptIn] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -42,15 +42,20 @@ export function ThreeStage() {
 
     let renderer: THREE.WebGLRenderer
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true })
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: 'high-performance',
+        preserveDrawingBuffer: true,
+      })
     } catch {
       setFailed(true)
       return
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
     renderer.setClearColor(0xffffff, 1)
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
+    renderer.shadowMap.autoUpdate = false
     host.appendChild(renderer.domElement)
     renderer.domElement.style.display = 'block'
 
@@ -63,12 +68,12 @@ export function ThreeStage() {
     const key = new THREE.DirectionalLight(0xffffff, 2.1)
     key.position.set(4, 7, 5)
     key.castShadow = true
-    key.shadow.mapSize.set(1024, 1024)
+    key.shadow.mapSize.set(512, 512)
     key.shadow.camera.left = -4
     key.shadow.camera.right = 4
     key.shadow.camera.top = 4
     key.shadow.camera.bottom = -4
-    key.shadow.radius = 6
+    key.shadow.radius = 4
     scene.add(key)
     const fill = new THREE.DirectionalLight(0xcfe8ff, 0.7)
     fill.position.set(-5, 2, -3)
@@ -76,7 +81,7 @@ export function ThreeStage() {
 
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(30, 30),
-      new THREE.ShadowMaterial({ opacity: 0.14 }),
+      new THREE.ShadowMaterial({ opacity: 0.22 }),
     )
     ground.rotation.x = -Math.PI / 2
     ground.receiveShadow = true
@@ -120,6 +125,7 @@ export function ThreeStage() {
         scene.add(current)
         const box = new THREE.Box3().setFromObject(current)
         ground.position.y = box.min.y - 0.01
+        renderer.shadowMap.needsUpdate = true
         api.appearance()
       },
       appearance() {
@@ -132,6 +138,8 @@ export function ThreeStage() {
           m.wireframe = w
           m.needsUpdate = true
         })
+        controls.update()
+        renderer.render(scene, camera)
       },
     }
     apiRef.current = api
@@ -146,6 +154,8 @@ export function ThreeStage() {
       renderer.domElement.style.height = '100%'
       camera.aspect = w / h
       camera.updateProjectionMatrix()
+      controls.update()
+      renderer.render(scene, camera)
     }
     const ro = new ResizeObserver(resize)
     ro.observe(host)
@@ -158,9 +168,12 @@ export function ThreeStage() {
     io.observe(host)
 
     let raf = 0
-    const tick = () => {
+    let lastTick = 0
+    const tick = (now = 0) => {
       raf = requestAnimationFrame(tick)
-      if (!visible) return
+      if (!visible || document.hidden) return
+      if (now - lastTick < 32) return
+      lastTick = now
       controls.update()
       renderer.render(scene, camera)
     }
@@ -197,8 +210,8 @@ export function ThreeStage() {
     )
 
   return (
-    <div className="grid overflow-hidden rounded-xl border border-border bg-background lg:h-[540px] lg:grid-cols-[1fr_340px]">
-      <div className="relative h-[340px] border-b border-border bg-background sm:h-[420px] lg:h-full lg:border-b-0 lg:border-r">
+    <div className="grid overflow-hidden rounded-xl border border-border bg-background lg:h-[560px] lg:grid-cols-[1fr_340px]">
+      <div className="relative h-[340px] min-h-0 overflow-hidden border-b border-border bg-background sm:h-[420px] lg:h-full lg:border-b-0 lg:border-r">
         {use3d ? (
           <div
             ref={hostRef}
@@ -208,7 +221,7 @@ export function ThreeStage() {
             className="size-full cursor-grab outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:cursor-grabbing"
           />
         ) : (
-          <div className="flex size-full items-center justify-center p-6">
+          <div className="flex size-full min-h-0 items-center justify-center p-8">
             <PartFallback part={part} wire={wire} color={resinColor} />
           </div>
         )}
@@ -227,8 +240,8 @@ export function ThreeStage() {
         )}
       </div>
 
-      <div className="flex flex-col gap-5 overflow-y-auto p-5 md:p-6">
-        <div role="group" aria-label="Select component" className="grid gap-2">
+      <div className="flex min-h-0 flex-col gap-3.5 overflow-y-auto overscroll-contain p-4 md:p-5">
+        <div role="group" aria-label="Select component" className="grid gap-1.5">
           {stageParts.map((p) => (
             <button
               key={p.id}
@@ -236,14 +249,14 @@ export function ThreeStage() {
               aria-pressed={part === p.id}
               onClick={() => setPart(p.id)}
               className={cn(
-                'flex min-h-11 items-center justify-between rounded-md border px-3.5 text-left text-sm font-medium transition-colors',
+                'flex min-h-11 items-center justify-between rounded-md border px-3 text-left text-sm font-medium transition-colors',
                 part === p.id
                   ? 'border-primary bg-primary/5 text-foreground'
                   : 'border-border hover:border-primary',
               )}
             >
               <span>{p.name}</span>
-              <span className="ml-3 shrink-0 font-mono text-xs text-primary">{p.material}</span>
+              <span className="ml-2.5 shrink-0 font-mono text-xs text-primary">{p.material}</span>
             </button>
           ))}
         </div>
@@ -258,7 +271,7 @@ export function ThreeStage() {
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="mb-1.5 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
             Resin colour
           </p>
           <div className="flex gap-2" role="group" aria-label="Resin colour">
@@ -271,12 +284,12 @@ export function ThreeStage() {
                 title={s.label}
                 onClick={() => setResin(s.id)}
                 className={cn(
-                  'flex size-11 items-center justify-center rounded-full border-2',
+                  'flex size-10 items-center justify-center rounded-full border-2',
                   resin === s.id ? 'border-primary' : 'border-border',
                 )}
               >
                 <span
-                  className="size-6 rounded-full border border-border"
+                  className="size-5 rounded-full border border-border"
                   style={{ backgroundColor: s.color }}
                 />
               </button>
@@ -284,12 +297,12 @@ export function ThreeStage() {
           </div>
         </div>
 
-        <div className="mt-auto border-t border-border pt-4" aria-live="polite">
+        <div className="mt-auto border-t border-border pt-3" aria-live="polite">
           <h3 className="text-sm font-semibold">{active.name}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{active.note}</p>
-          <dl className="mt-3 grid gap-1.5">
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{active.note}</p>
+          <dl className="mt-2.5 grid gap-1">
             {active.params.map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-3 text-sm">
+              <div key={k} className="flex justify-between gap-3 text-xs">
                 <dt className="text-muted-foreground">{k}</dt>
                 <dd className="font-mono">{v}</dd>
               </div>
