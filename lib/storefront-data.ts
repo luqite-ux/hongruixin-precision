@@ -72,7 +72,7 @@ export const getStorefrontTenant = unstable_cache(
     const defLang = data.default_language || 'en'
     return {
       id: data.id,
-      domain: data.domain || 'hongruixin-precision.vercel.app',
+      domain: data.domain || 'hongruixinmolding.com',
       legalName:
         String(extra.legal_name ?? '').trim() ||
         'Suzhou Hong Ruixin Precision Technology Co., Ltd.',
@@ -121,7 +121,7 @@ export const getStorefrontTenant = unstable_cache(
       faviconUrl:
         data.favicon_url ||
         'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/hongruixin-precision/media/brand/icon-192.png',
-      contactEmail: data.public_contact_email || data.contact_email || 'chenli@hrxinj.com',
+      contactEmail: data.public_contact_email || data.contact_email || 'info@hongruixinmolding.com',
       contactPhone: data.contact_phone || '+86 158-0613-7196',
       contactAddress: resolveLocalizedText(
         data.contact_address_i18n as Record<string, unknown>,

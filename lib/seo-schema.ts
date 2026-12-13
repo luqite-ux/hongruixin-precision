@@ -7,7 +7,7 @@ import type {
 export function siteOriginForTenant(tenant: StorefrontTenant): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim()
   if (configured) return configured.replace(/\/$/, '')
-  return `https://${tenant.domain || 'hongruixin-precision.vercel.app'}`
+  return `https://${tenant.domain || 'hongruixinmolding.com'}`
 }
 
 export function organizationJsonLd(tenant: StorefrontTenant) {

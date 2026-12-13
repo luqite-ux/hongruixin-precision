@@ -37,7 +37,7 @@ export function PageHero({
 }) {
   const origin =
     process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, '') ||
-    'https://hongruixin-precision.vercel.app'
+    'https://hongruixinmolding.com'
   const leafPath = crumbs[0]?.href ?? TOP_LEVEL_PATHS[crumbs[0]?.label ?? '']
   const schema =
     crumbs.length === 1
