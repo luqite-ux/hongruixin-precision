@@ -88,7 +88,7 @@ export default async function AboutPage() {
           <img
             src={lobbyImg}
             alt="Suzhou Hong Ruixin Precision Technology reception brand wall"
-            loading="lazy"
+            fetchPriority="high"
             className="aspect-[4/3] w-full rounded-lg border border-border object-cover"
           />
           <div>

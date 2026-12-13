@@ -26,6 +26,8 @@ export function SiteFooter({
             <img
               src={tenant.logoUrl}
               alt={tenant.brandLockup}
+              width={280}
+              height={36}
               className="h-9 w-auto max-w-full object-contain"
             />
           </Link>

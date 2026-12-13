@@ -127,9 +127,9 @@ export function ProductCatalog({
         </div>
       ) : (
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((p) => (
+          {visible.map((p, i) => (
             <li key={p.slug}>
-              <ProductCard product={p} category={catMap.get(p.category)} />
+              <ProductCard product={p} category={catMap.get(p.category)} priority={i === 0} />
             </li>
           ))}
         </ul>

@@ -109,7 +109,7 @@ export default async function CapabilitiesPage() {
           <img
             src={leadProduction}
             alt="Injection molding line from 50T to 1000T with automated pickers"
-            loading="lazy"
+            fetchPriority="high"
             className="aspect-[4/3] w-full rounded-lg border border-border object-cover"
           />
           <div>

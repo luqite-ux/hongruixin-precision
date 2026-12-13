@@ -50,7 +50,8 @@ export default async function CasesPage() {
                 <img
                   src={imageBySlug.get(c.productSlug) || products[0]?.image}
                   alt={c.title}
-                  loading="lazy"
+                  loading={i === 0 ? undefined : 'lazy'}
+                  fetchPriority={i === 0 ? 'high' : undefined}
                   className="size-full object-cover"
                 />
               </div>

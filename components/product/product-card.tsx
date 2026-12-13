@@ -5,9 +5,11 @@ import type { StorefrontCategory, StorefrontProduct } from '@/lib/engineering-re
 export function ProductCard({
   product,
   category,
+  priority = false,
 }: {
   product: StorefrontProduct
   category?: StorefrontCategory
+  priority?: boolean
 }) {
   return (
     <Link
@@ -18,7 +20,8 @@ export function ProductCard({
         <img
           src={product.image}
           alt={product.name}
-          loading="lazy"
+          loading={priority ? undefined : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           className="h-full w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-precise)] group-hover:scale-[1.03]"
         />
       </div>

@@ -55,10 +55,16 @@ export default async function IndustriesPage() {
 
       <section className="py-14 md:py-20">
         <div className="mx-auto grid max-w-[1440px] gap-6 px-4 md:grid-cols-2 md:px-8">
-          {categories.map((c) => (
+          {categories.map((c, idx) => (
             <article key={c.slug} className="flex flex-col overflow-hidden rounded-lg border border-border">
               <div className="aspect-[4/3] overflow-hidden bg-background">
-                <img src={c.image} alt={c.name} loading="lazy" className="size-full object-cover" />
+                <img
+                  src={c.image}
+                  alt={c.name}
+                  loading={idx === 0 ? undefined : 'lazy'}
+                  fetchPriority={idx === 0 ? 'high' : undefined}
+                  className="size-full object-cover"
+                />
               </div>
               <div className="flex flex-1 flex-col gap-3 border-t border-border p-6">
                 <h2 className="text-xl font-semibold">{c.name}</h2>
