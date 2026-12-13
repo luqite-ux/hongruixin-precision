@@ -163,7 +163,29 @@ export default async function ProductPage({
             <h2 id="variants" className="mb-6 text-2xl font-semibold">
               Specification variants
             </h2>
-            <div className="overflow-x-auto rounded-lg border border-border">
+            <div className="divide-y divide-border rounded-lg border border-border bg-background md:hidden">
+              {product.variants.map((v) => (
+                <dl key={v.tier} className="grid gap-2 p-4 text-sm">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Configuration tier</dt>
+                    <dd className="font-semibold">{v.tier}</dd>
+                  </div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Material</dt>
+                    <dd className="font-mono text-xs">{v.material}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Process</dt>
+                    <dd className="mt-0.5 text-foreground">{v.process}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Recommended use</dt>
+                    <dd className="mt-0.5 text-muted-foreground">{v.application}</dd>
+                  </div>
+                </dl>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
               <table className="w-full min-w-[680px] text-left text-sm">
                 <thead className="bg-secondary">
                   <tr>

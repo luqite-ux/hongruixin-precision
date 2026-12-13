@@ -77,7 +77,18 @@ export default async function CasesPage() {
       <section className="border-t border-border py-14 md:py-20">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
           <SectionHeading eyebrow="Ecosystem matrix" title="Platforms and verified fitments" />
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="divide-y divide-border rounded-lg border border-border bg-background md:hidden">
+            {partnerEcosystem.map((e) => (
+              <div key={e.name + e.fitment} className="p-4 text-sm">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-semibold">{e.name}</span>
+                  <span className="text-xs text-primary">{e.category}</span>
+                </div>
+                <p className="mt-1 text-muted-foreground">{e.fitment}</p>
+              </div>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead className="bg-secondary">
                 <tr>

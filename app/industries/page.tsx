@@ -96,7 +96,15 @@ export default async function IndustriesPage() {
       <section className="border-t border-border py-14 md:py-20">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
           <SectionHeading eyebrow="Engineering material guide" title="Choosing the right resin" />
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="divide-y divide-border rounded-lg border border-border bg-background md:hidden">
+            {materialGuide.map(([r, d]) => (
+              <div key={r} className="p-4">
+                <p className="font-mono text-sm font-semibold">{r}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead className="bg-secondary">
                 <tr>

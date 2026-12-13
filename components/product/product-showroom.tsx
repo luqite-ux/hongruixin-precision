@@ -36,7 +36,7 @@ export function ProductShowroom({
         <img
           src={images[active]}
           alt={items[active].alt}
-          className="h-full w-full object-cover"
+          className="h-full w-full bg-background object-contain p-2"
         />
         <span className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full border border-border bg-background">
           <Maximize2 className="size-4" aria-hidden="true" />
@@ -56,7 +56,7 @@ export function ProductShowroom({
                   active === i ? 'border-primary ring-2 ring-primary/20' : 'border-border',
                 )}
               >
-                <img src={src} alt="" className="size-full object-cover" />
+                <img src={src} alt={`${name} view ${i + 1}`} className="size-full object-cover" />
               </button>
             </li>
           ))}
