@@ -56,13 +56,6 @@ export default async function AboutPage() {
         'Factory building frontage, loading bays, gate signage and logistics access in Hushuguan Development Zone, Suzhou New District.',
       items: media.exterior,
     },
-    {
-      key: 'office',
-      label: 'Reception Brand Wall & Engineering Offices',
-      description:
-        'Corporate reception wall, conference meeting space and engineering showroom floor inside the Suzhou plant.',
-      items: media.office,
-    },
   ]
 
   const content = (
@@ -136,8 +129,8 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
           <SectionHeading
             eyebrow="Campus gallery"
-            title="Plant exterior, reception and engineering spaces"
-            intro="Inspect our physical Suzhou campus buildings, reception lobby and conference facilities."
+            title="Suzhou facility exterior and campus"
+            intro="Inspect our physical Suzhou manufacturing campus buildings, signage and dispatch access."
           />
           <FacilityGallery groups={campusGroups} initialVisible={8} />
         </div>

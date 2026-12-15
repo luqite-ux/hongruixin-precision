@@ -82,7 +82,12 @@ export function FacilityGallery({
 
       <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{current.description}</p>
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul
+        className={cn(
+          'grid gap-4 sm:grid-cols-2',
+          shown.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4',
+        )}
+      >
         {shown.map((item, idx) => (
           <li key={item.id}>
             <button

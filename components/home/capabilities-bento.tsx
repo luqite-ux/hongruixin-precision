@@ -23,26 +23,38 @@ export function CapabilitiesBento({
           title="Tooling, molding, finishing and assembly under one roof"
         />
         <Reveal>
-          <div className="grid gap-5 lg:grid-cols-6 lg:grid-rows-2">
-            <article className={`${cell} lg:col-span-3 lg:row-span-2`}>
-              <img
-                src={moldBayUrl}
-                alt="In-house mold storage and tooling bay with hardened steel cavities"
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover lg:aspect-[16/11]"
-              />
-              <div className="p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 1</p>
-                <h3 className="mt-1 text-xl font-semibold">Mold design and tooling</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  In-house CNC/EDM mold bay for design, build, cavity log tracking and maintenance. New tooling with T0 sampling
-                  in <span className="font-mono text-foreground">30–35 days</span>.
-                </p>
-              </div>
-            </article>
-            <article className={`${cell} lg:col-span-3`}>
-              <div className="flex h-full flex-col sm:flex-row">
-                <div className="relative aspect-[4/3] w-full shrink-0 sm:aspect-auto sm:h-full sm:w-[44%]">
+          <div className="flex flex-col gap-6">
+            <div className="grid gap-6 lg:grid-cols-2">
+              <article className={`${cell} flex h-full flex-col`}>
+                <div className="aspect-[16/10] w-full overflow-hidden bg-muted/30">
+                  <img
+                    src={moldBayUrl}
+                    alt="In-house mold storage and tooling bay with hardened steel cavities"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 1</p>
+                    <h3 className="mt-1.5 text-xl font-semibold">Mold design and tooling</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                      In-house CNC/EDM mold bay for design, build, cavity log tracking and maintenance. New tooling with T0 sampling
+                      in <span className="font-mono text-foreground">30–35 days</span>.
+                    </p>
+                    <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
+                      <li>• Hardened steel cavities, sliders &amp; hot-runner tooling</li>
+                      <li>• Up to 5 custom T0 trial samples with FAI verification</li>
+                    </ul>
+                  </div>
+                  <p className="mt-5 border-t border-border pt-3.5 font-mono text-xs text-muted-foreground">
+                    30–35 days T0 sampling · In-house CNC / EDM
+                  </p>
+                </div>
+              </article>
+
+              <article className={`${cell} flex h-full flex-col`}>
+                <div className="aspect-[16/10] w-full overflow-hidden bg-muted/30">
                   <img
                     src={moldingLineUrl}
                     alt="Line of 50T–1000T injection molding machines with servo robotics"
@@ -53,8 +65,8 @@ export function CapabilitiesBento({
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 2</p>
-                    <h3 className="mt-1 text-xl font-semibold">50T–1000T precision pressing</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    <h3 className="mt-1.5 text-xl font-semibold">50T–1000T precision pressing</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                       Up to <span className="font-mono text-foreground">20,000,000 pcs/month</span> across
                       multi-tonnage automated presses with servo robotic take-out.
                     </p>
@@ -63,36 +75,46 @@ export function CapabilitiesBento({
                       <li>• Multi-cavity, thin-wall &amp; brass insert molding</li>
                     </ul>
                   </div>
-                  <p className="mt-4 border-t border-border pt-3 font-mono text-xs text-muted-foreground">
+                  <p className="mt-5 border-t border-border pt-3.5 font-mono text-xs text-muted-foreground">
                     Standard MOQ 2,000 pcs · IATF 16949:2016
                   </p>
                 </div>
-              </div>
-            </article>
-            <article className={`${cell} flex flex-col justify-between p-6 lg:col-span-2`}>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 3</p>
-                <h3 className="mt-1 text-lg font-semibold">Secondary finishing</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Ultrasonic welding, hot-melt staking, laser marking, pad printing for tactile key legends, and silk-screen printing.
+              </article>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <article className={`${cell} flex h-full flex-col justify-between p-6`}>
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 3</p>
+                  <h3 className="mt-1.5 text-xl font-semibold">Secondary finishing</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    Ultrasonic welding, hot-melt staking, laser marking, pad printing for tactile key legends, and silk-screen printing.
+                  </p>
+                </div>
+                <p className="mt-5 border-t border-border pt-3.5 font-mono text-xs text-muted-foreground">
+                  In-line ultrasonic &amp; air-leak verification
                 </p>
-              </div>
-              <p className="mt-4 font-mono text-xs text-muted-foreground">
-                In-line ultrasonic &amp; air-leak verification
-              </p>
-            </article>
-            <article className={`${cell} flex flex-col justify-between p-6 lg:col-span-1`}>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 4</p>
-                <h3 className="mt-1 text-lg font-semibold">Assembly &amp; dispatch</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Zoned A–F warehouse and licensed export dispatch in <span className="font-mono text-foreground">7–10 days</span>.
-                </p>
-              </div>
-              <Link href="/capabilities" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary">
-                Full capabilities
-              </Link>
-            </article>
+              </article>
+
+              <article className={`${cell} flex h-full flex-col justify-between p-6`}>
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">Step 4</p>
+                  <h3 className="mt-1.5 text-xl font-semibold">Assembly &amp; dispatch</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    Zoned A–F warehouse and licensed export dispatch in <span className="font-mono text-foreground">7–10 days</span> with
+                    pre-shipment quality documentation.
+                  </p>
+                </div>
+                <div className="mt-5 border-t border-border pt-3.5">
+                  <Link
+                    href="/capabilities"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  >
+                    Full capabilities →
+                  </Link>
+                </div>
+              </article>
+            </div>
           </div>
         </Reveal>
       </div>

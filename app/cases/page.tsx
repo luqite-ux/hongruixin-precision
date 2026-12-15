@@ -39,10 +39,10 @@ export default async function CasesPage() {
             <article
               key={c.slug}
               id={c.slug}
-              className="grid scroll-mt-24 gap-6 rounded-lg border border-border p-4 md:grid-cols-2 md:p-6"
+              className="grid scroll-mt-24 items-center gap-8 rounded-xl border border-border bg-background p-5 md:grid-cols-2 md:gap-12 md:p-8"
             >
               <div
-                className={`aspect-[4/3] overflow-hidden rounded-md bg-background ${
+                className={`aspect-[4/3] overflow-hidden rounded-lg bg-background ${
                   i % 2 ? 'md:order-2' : ''
                 }`}
               >
@@ -51,23 +51,27 @@ export default async function CasesPage() {
                   alt={c.title}
                   loading={i === 0 ? undefined : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : undefined}
-                  className="size-full object-cover"
+                  className="size-full object-contain p-2"
                 />
               </div>
-              <div className="flex flex-col gap-3">
-                <p className="font-mono text-xs text-primary">{c.partners.join(' · ')}</p>
-                <h2 className="text-2xl font-semibold">{c.title}</h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">{c.scope}</p>
-                <ul className="list-inside list-disc text-sm text-muted-foreground">
+              <div className="flex flex-col justify-center gap-4 md:px-4">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary md:text-sm">
+                  {c.partners.join(' · ')}
+                </p>
+                <h2 className="text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
+                  {c.title}
+                </h2>
+                <p className="text-base leading-relaxed text-muted-foreground">{c.scope}</p>
+                <ul className="list-inside list-disc space-y-2 text-base leading-relaxed text-muted-foreground">
                   {c.engineering.map((e) => (
                     <li key={e}>{e}</li>
                   ))}
                 </ul>
                 <Link
                   href={`/products/${c.productSlug}`}
-                  className="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-primary"
+                  className="mt-2 inline-flex min-h-11 w-fit items-center gap-1.5 text-base font-semibold text-primary hover:underline"
                 >
-                  View the part specification
+                  View the part specification →
                 </Link>
               </div>
             </article>
