@@ -98,29 +98,44 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-b border-border py-14 md:py-20">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 md:px-8 lg:grid-cols-2">
-          <img
-            src={lineImg}
-            alt="Automated injection molding floor at the Suzhou facility"
-            loading="lazy"
-            className="aspect-[4/3] w-full rounded-lg border border-border object-cover"
-          />
-          <div>
-            <SectionHeading eyebrow="Campus" title="Production, tooling and warehouse together" />
-            <img
-              src={bayImg}
-              alt="Hardened steel mold storage bay inside the Suzhou plant"
-              loading="lazy"
-              className="mb-4 aspect-[4/3] w-full rounded-lg border border-border object-cover"
-            />
-            <p
-              style={bodyTypo}
-              className="hq-typography text-base leading-relaxed text-muted-foreground"
-            >
-              {typeof introMod?.values?.body_summary === 'string' && introMod.values.body_summary
-                ? introMod.values.body_summary
-                : `Monthly production capacity reaches ${engineeringFacts.capacity}. Standard orders deliver in ${engineeringFacts.batchLead}, with in-house export packaging and licensed customs documentation.`}
-            </p>
+        <div className="mx-auto max-w-[1440px] px-4 md:px-8">
+          <div className="mb-8 grid gap-6 lg:mb-10 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="lg:col-span-7">
+              <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary">
+                Campus
+              </p>
+              <h2 className="text-balance text-2xl font-semibold leading-tight tracking-tight md:text-4xl">
+                Production, tooling and warehouse together
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p
+                style={bodyTypo}
+                className="hq-typography text-pretty text-base leading-relaxed text-muted-foreground lg:pb-1"
+              >
+                {typeof introMod?.values?.body_summary === 'string' && introMod.values.body_summary
+                  ? introMod.values.body_summary
+                  : `Monthly production capacity reaches ${engineeringFacts.capacity}. Standard orders deliver in ${engineeringFacts.batchLead}, with in-house export packaging and licensed customs documentation.`}
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            <div className="overflow-hidden rounded-lg border border-border">
+              <img
+                src={lineImg}
+                alt="Automated injection molding floor at the Suzhou facility"
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+            <div className="overflow-hidden rounded-lg border border-border">
+              <img
+                src={bayImg}
+                alt="Hardened steel mold storage bay inside the Suzhou plant"
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
